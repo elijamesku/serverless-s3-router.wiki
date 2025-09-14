@@ -1,5 +1,3 @@
-Welcome to the serverless-s3-router wiki!
-
 When I set out to build this project, my goal was to replace the kind of work a traditional file server or Depcon/EOM system does, but without relying on physical hardware or an EC2 instance that someone has to patch and maintain. Instead, I wanted to see if I could piece together a purely serverless, event-driven pipeline using AWS services and manage the whole thing with Terraform.
 
 The pipeline starts with an intake S3 bucket, which acts as the front door for client uploads. I didn’t want clients to have AWS credentials or need to set up VPN access, so I built an API Gateway endpoint backed by a Lambda that generates presigned URLs. Clients call that API with their identifier and the file they want to upload, and in return they get a short-lived URL that lets them put the file directly into the intake bucket. This keeps the process secure, since the upload is tied to a specific object key and expires quickly, while also making it extremely easy for clients.
